@@ -49,6 +49,12 @@
         <Copy SourceFiles="@(ScriptingLib)" DestinationFolder="$(OutDir)Libs" SkipUnchangedFiles="true"/>
     </Target>
 
+    <Target Name="ReleaseArtifactName" AfterTargets="BSMT_GetProjectInfo">
+        <PropertyGroup>
+            <ArtifactName>$(AssemblyName)-$(PluginVersion)-bs$(GameVersion)</ArtifactName>
+        </PropertyGroup>
+    </Target>
+
     <Target Name="PackScriptingLibs" AfterTargets="BSMT_SetOutputs">
         <ItemGroup>
             <OutputCopy Include="@(ScriptingLib)" OutputPath="Libs\%(Filename)%(Extension)"/>
