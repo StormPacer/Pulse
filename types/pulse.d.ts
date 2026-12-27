@@ -179,11 +179,13 @@ interface PulseHttpResponse<T = any> {
     jsonError?: string;
 }
 interface PulseHttpApi {
+    readonly allowed: boolean;
     get<T = any>(url: string, options?: PulseHttpOptions): Promise<PulseHttpResponse<T>>;
     post<T = any>(url: string, body: any, options?: PulseHttpOptions): Promise<PulseHttpResponse<T>>;
     request<T = any>(options: PulseHttpOptions & { url: string; method?: string; body?: any }): Promise<PulseHttpResponse<T>>;
 }
 interface PulseSongsApi {
+    readonly allowed: boolean;
     install(zipUrl: string, options: { folder: string; timeoutMs?: number }): Promise<{ folder: string; path: string; alreadyInstalled: boolean; renamed: boolean; bytes: number }>;
     isInstalled(folder: string): boolean;
     uninstall(folder: string): boolean;
@@ -428,7 +430,6 @@ interface PulseApi {
     readonly patch: PulsePatchApi;
     readonly http: PulseHttpApi;
     readonly songs: PulseSongsApi;
-    readonly [api: string]: any;
 }
 
 declare const pulse: PulseApi;
