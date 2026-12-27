@@ -18,7 +18,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        game: ['1.41.1', '1.44.1', '1.47.0']
+        include:
+        - game: '1.41.1'
+          dependencies: '{"BSIPA": "4.3.8", "SiraUtil": "3.3.1", "SongCore": "3.16.0"}'
+        - game: '1.44.1'
+          dependencies: '{"BSIPA": "4.3.8", "SiraUtil": "3.5.0", "SongCore": "3.16.0"}'
+        - game: '1.47.0'
+          dependencies: '{"BSIPA": "4.3.8", "SiraUtil": "3.5.2", "SongCore": "3.17.0"}'
     steps:
     - name: Check out
       uses: actions/checkout@v7
@@ -28,7 +34,7 @@ jobs:
       with:
         project-path: ${{ github.workspace }}\Pulse\Pulse.csproj
         game-version: ${{ matrix.game }}
-        additional-dependencies: '{"SongCore": "^3.16.0"}'
+        additional-dependencies: ${{ matrix.dependencies }}
 
     - name: Build Release
       run: dotnet build ${{ github.workspace }}\Pulse\Pulse.csproj -c Release -p:GameVersion=${{ matrix.game }}
