@@ -13,7 +13,7 @@ namespace Pulse.UI;
 
 internal sealed class PulseMenuButton : IInitializable, IDisposable
 {
-    private const string Hint = "Pulse: your JavaScript mods and the mod store";
+    private const string Hint = "Pulse Mod Manager";
 
     private static readonly Color32 Normal = new(255, 255, 255, 150);
     private static readonly Color32 Highlight = new(255, 61, 110, 255);

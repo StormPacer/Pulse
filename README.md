@@ -103,3 +103,8 @@ Mods go in `Beat Saber/UserData/Pulse/mods/<folder>/`, each with a `mod.json`. L
 | --- | --- |
 | `Pulse/` | The mod |
 | `types/pulse.d.ts` | TypeScript declarations for the `pulse` API, embedded in the mod and written to `UserData/Pulse/types/` for editor autocomplete |
+
+## AI Usage Transparency
+As I am not well versed in modding Beat Saber, AI was used to help with the process of creating the mod. As a developer I have checked all the files created with AI and have done rigorous performance and e2e testing to make sure that the mod will not have unwanted consequences.
+
+AI will also be used to help with updating the mod and or fixing bugs unless they are within the scope of JavaScript interpretation (which is done by me).
