@@ -1,0 +1,8 @@
+{
+  "id": "pulse-store",
+  "name": "Pulse mod store",
+  "version": "1.0.0",
+  "author": "Pulse",
+  "description": "The mod store in the Pulse tab.",
+  "permissions": ["network"]
+}

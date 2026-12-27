@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+
+  <PropertyGroup>
+    <PluginId>Pulse</PluginId>
+    <PluginName>Pulse</PluginName>
+    <Authors>StormPacer</Authors>
+    <Version>0.1.0</Version>
+    <GameVersion>1.44.1</GameVersion>
+    <Description>JavaScript scripting framework for Beat Saber.</Description>
+    <PluginIcon>Pulse.UI.pulse-icon.png</PluginIcon>
+    <ProjectHome>https://pulsebs.pages.dev</ProjectHome>
+    <ProjectSource>https://github.com/StormPacer/pulse</ProjectSource>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DependsOn Include="BSIPA" Version="^4.3.0"/>
+    <DependsOn Include="SiraUtil" Version="^3.2.0"/>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <BSMTProjectType>BSIPA</BSMTProjectType>
+    <GenerateManifest>true</GenerateManifest>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(CI)' != ''">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' != 'Release'">
+    <DisableZipRelease>true</DisableZipRelease>
+  </PropertyGroup>
+
+</Project>
